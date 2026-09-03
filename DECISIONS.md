@@ -139,3 +139,49 @@ uses the matched figure; the daily leg is judged on the raw 2 se test the prereg
 **P1 headline frequency.** The empirical P1 will be reported at the daily grid as the
 headline, with the hourly grid beside it; both are in the prereg, neither is chosen
 after the fact. Test 7 and the exclusion tables are evaluated at both.
+
+## Stage 02, universe (2026-09-03)
+
+**Index at t0.** The index the selection rule compares strikes with is the `index_price`
+carried on the last non-block option print at or before t0, across every strike of that
+expiry in the 7-day selection pull. It is decision-time data by construction; its age is
+recorded in the cohort table. The first perp print after t0 is not used for selection
+because it is after t0.
+
+**Strike ties.** If two eligible strikes are equidistant from the index the lower one is
+taken. Logged because it is a choice, though it did not arise on the cached expiries.
+
+**Block trades.** Never a fill, never an iv observation, never counted towards the 20-print
+eligibility rule. They are negotiated off-book and their `iv` is whatever the parties
+agreed. Their share of prints is about 1 to 3 % (outputs/universe_feasibility.csv).
+
+**iv == 0 rows.** Kept on the tape with the price, but the iv is taken from the last valid
+print on the same instrument and the age of that observation is what the staleness rule
+sees (change-log item 3). Test 7 counts them.
+
+**Exclusion per frequency.** The 25 % stale-or-skipped rule is evaluated on the hourly
+grid and on the daily grid separately; a contract is dropped only when it fails at both,
+and stays in the daily cohort alone when it fails only hourly. The survivorship table
+carries both shares.
+
+**Test split guard.** The universe stage skips 2025 and later unless run with
+`--include-test`, which appends the current commit hash to data/universe/TEST_SPLIT_OPENED.txt.
+The file does not exist yet.
+
+**2023-10-26.** The instrument list carries four strikes (1775 and 1825, call and put)
+labelled monthly with an expiry of 26 Oct 2023 08:20 UTC. They look like a listing error
+on Deribit's side and have no prints; stage 01 treated the timestamp as an expiry and
+cached empty files, stage 02 tabulates it as "no option prints cached" and moves on. The
+real October 2023 monthly is 27 Oct.
+
+**Kill criterion 1 fired (2026-09-03).** With the rules exactly as pre-registered, 2 of 116
+selected contracts survive (2 clusters, 30 needed). 80 contracts have no print within
+5 min of t0 (median first executable print 10 min after t0, quartiles 3.6 and 31 min) and
+32 more have stale-iv steps above 25 % at both grids (median stale share about 55 % at the
+daily grid, meaning the nearest-the-money contract had not printed in the hour before
+08:00 UTC on most days). The staleness share was reproduced by a second, independent
+count on one contract. Per the build rules the empirical leg stops here and waits for
+Anas; no P1 or P2 is computed on any split. outputs/universe_feasibility.csv holds the
+descriptive sensitivity of the surviving-cluster count to the entry window and the
+staleness threshold. It is a feasibility diagnostic for the decision, not an analysis, and
+nothing in it was used to pick a rule.
