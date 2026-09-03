@@ -101,3 +101,41 @@ the model's base seed), never on the paths it is then evaluated on.
 
 **Fee tier.** The Standard Deribit tier is charged throughout the empirical ledger (see
 data/raw/docs/deribit_fees_2026-09-03.txt). No VIP or maker rebate is assumed anywhere.
+
+## Stage 05, simulation laws (2026-09-03)
+
+**"Total" in H2 is drag plus dispersion, unweighted.** The prereg says the interior N*
+is where drag plus dispersion is smallest; I take that literally (both over the premium,
+summed with weight one each). A risk-averse weighting would move N* but not the
+monotone-or-not question, which is what H2 tests.
+
+**H1b has two variants, A is the one the prereg meant.** Variant A prices and hedges the
+option at the path's own realised vol (both premium and delta from the in-sample sigma);
+variant B keeps the true-vol premium and swaps only the hedge vol. The 0.6 to 0.8 window in
+the prereg came from the SPY spike, which repriced at realised vol, so A is the primary
+reading and B is reported beside it as the decomposition.
+
+**H1 is also run at r = 5 %.** Derman and Kamal's law is stated for r = 0; the r = 5 %
+row is an ablation to show how far the bias moves when the drift is not zero, not a second
+test of the hypothesis. Pass or fail is judged on the r = 0 rows.
+
+**Seeds.** Path batches are drawn in chunks of 50,000 and the chunk index is part of the
+seed (base seed 20260902 + model index, then the chunk), so a rerun with a different
+chunk size would change the numbers; CHUNK is therefore a constant in the file, not a
+command-line option. The delta_MV fit uses its own 10,000 paths at seed offset 10.
+
+**Merton delta_MV.** Fitted on constant-vol jump paths exactly as under Heston (OLS of
+the option price change on the stock change, conditional on S and tau bins). The
+correction has no vol-of-vol to pick up there, so a near-zero gain is the expected
+answer, and H4 states it as the Merton expectation.
+
+**H3 "at equal dispersion".** The band changes both the number of trades and the
+dispersion, so its drag is not directly comparable with the fixed-interval hedge at the
+same nominal frequency. I interpolate the H2 surface (log-log in N, same k) to the N at
+which the fixed-interval hedge has the band's dispersion and compare drags there. Written
+to outputs/h3_matched.csv beside the raw comparison. The pass or fail for the hourly leg
+uses the matched figure; the daily leg is judged on the raw 2 se test the prereg wrote.
+
+**P1 headline frequency.** The empirical P1 will be reported at the daily grid as the
+headline, with the hourly grid beside it; both are in the prereg, neither is chosen
+after the fact. Test 7 and the exclusion tables are evaluated at both.

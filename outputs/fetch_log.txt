@@ -1,0 +1,51 @@
+instruments: 121285
+delivery prices: 2597
+funding rows: 59342
+monthly expiries: 81
+2020-01-31: index 7190, 673 perp windows, 32 s
+2020-02-28: index 9346, 673 perp windows, 37 s
+2020-03-27: index 8728, 673 perp windows, 36 s
+2020-04-24: index 6725, 673 perp windows, 38 s
+2020-05-29: index 8779, 673 perp windows, 33 s
+2020-06-26: index 9520, 673 perp windows, 36 s
+2020-07-31: index 9105, 673 perp windows, 36 s
+2020-08-28: index 11147, 673 perp windows, 37 s
+2020-09-25: index 11383, 673 perp windows, 36 s
+2020-10-30: index 10497, 673 perp windows, 40 s
+2020-11-27: index 13217, 673 perp windows, 33 s
+2020-12-25: index 17084, 673 perp windows, 41 s
+2021-01-29: index 29165, 673 perp windows, 34 s
+2021-02-26: index 32319, 673 perp windows, 36 s
+2021-03-26: index 44913, 673 perp windows, 37 s
+2021-04-30: index 59471, 673 perp windows, 41 s
+2021-05-28: index 54367, 673 perp windows, 34 s
+2021-06-25: index 37018, 673 perp windows, 37 s
+2021-07-30: index 33368, 673 perp windows, 37 s
+2021-08-27: index 39737, 673 perp windows, 48 s
+2021-09-24: index 47505, 673 perp windows, 34 s
+2021-10-29: index 44806, 673 perp windows, 36 s
+2021-11-26: index 60544, 673 perp windows, 36 s
+2021-12-31: index 56790, 673 perp windows, 37 s
+2022-01-28: index 47175, 673 perp windows, 39 s
+2022-02-25: index 36790, 673 perp windows, 34 s
+2022-03-25: index 38500, 673 perp windows, 36 s
+2022-04-29: index 45032, 673 perp windows, 36 s
+2022-05-27: index 39604, 673 perp windows, 38 s
+2022-06-24: index 28952, 673 perp windows, 36 s
+2022-07-29: index 19553, 673 perp windows, 36 s
+2022-08-26: index 23950, 673 perp windows, 36 s
+2022-09-30: index 20113, 673 perp windows, 38 s
+2022-10-28: index 19575, 673 perp windows, 38 s
+2022-11-25: index 20084, 673 perp windows, 36 s
+2022-12-30: index 16961, 673 perp windows, 36 s
+2023-01-27: index 16469, 673 perp windows, 36 s
+2023-02-24: index 23083, 673 perp windows, 38 s
+2023-03-31: index 22366, 673 perp windows, 37 s
+2023-04-28: index 27740, 673 perp windows, 38 s
+2023-05-26: index 29504, 673 perp windows, 37 s
+2023-06-30: index 27054, 673 perp windows, 38 s
+2023-07-28: index 30762, 673 perp windows, 45 s
+2023-08-25: index 29134, 673 perp windows, 35 s
+2023-09-29: index 25978, 673 perp windows, 39 s
+2023-10-26: index 26392, 673 perp windows, 35 s
+2023-10-27: index 27178, 673 perp windows, 36 s

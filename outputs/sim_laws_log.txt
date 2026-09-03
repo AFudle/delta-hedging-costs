@@ -1,0 +1,45 @@
+H1 r=0.00 N=  21 ratio=0.1856 (se 0.0004) law=0.1934 dev=-0.040
+H1 r=0.00 N=  84 ratio=0.0953 (se 0.0002) law=0.0967 dev=-0.015
+H1 r=0.00 N= 252 ratio=0.0552 (se 0.0001) law=0.0558 dev=-0.011
+H1 r=0.00 N=  28 ratio=0.1617 (se 0.0003) law=0.1675 dev=-0.034
+H1 r=0.00 N= 168 ratio=0.0673 (se 0.0002) law=0.0684 dev=-0.016
+H1 r=0.00 N= 672 ratio=0.0339 (se 0.0001) law=0.0342 dev=-0.007
+H1 r=0.05 N=  21 ratio=0.1808 (se 0.0005) law=0.1934 dev=-0.065
+H1 r=0.05 N=  84 ratio=0.0925 (se 0.0003) law=0.0967 dev=-0.043
+H1 r=0.05 N= 252 ratio=0.0538 (se 0.0002) law=0.0558 dev=-0.036
+H1 r=0.05 N=  28 ratio=0.1566 (se 0.0005) law=0.1675 dev=-0.065
+H1 r=0.05 N= 168 ratio=0.0656 (se 0.0002) law=0.0684 dev=-0.041
+H1 r=0.05 N= 672 ratio=0.0329 (se 0.0001) law=0.0342 dev=-0.036
+variant  N    ratio       se   factor
+   true 21 0.185594 0.000447 1.000000
+      A 21 0.093510 0.000195 0.503842
+      B 21 0.176520 0.000275 0.951108
+ k_bp  N_star  interior  total_at_N_star  drag_slope_vs_N
+  0.0     672     False         0.033944              NaN
+  2.5     672     False         0.074973         0.519295
+  5.0     224      True         0.109489         0.519295
+ 10.0     112      True         0.160118         0.519295
+ 20.0      56      True         0.236933         0.519295
+  freq  k_bp  drag_fixed  drag_band  drag_reduction  drag_reduction_se  disp_fixed  disp_band  trades_fixed  trades_band
+ daily   2.5    0.011144   0.008841        0.206641           0.000234    0.161597   0.176022      27.98818     20.75041
+ daily   5.0    0.022287   0.016905        0.241514           0.000269    0.162176   0.183539      27.98818     19.38785
+ daily  10.0    0.044575   0.032182        0.278010           0.000309    0.163527   0.194601      27.98818     17.92839
+hourly   2.5    0.038233   0.013567        0.645146           0.000128    0.036740   0.066103     668.28341    202.41137
+hourly   5.0    0.076466   0.024238        0.683021           0.000144    0.043399   0.077416     668.28341    175.34860
+hourly  10.0    0.152932   0.043436        0.715975           0.000160    0.062920   0.092697     668.28341    152.15677
+  freq  k_bp  disp_band  drag_band    N_equiv  drag_fixed_matched  drag_reduction_matched  total_band  total_fixed_matched
+ daily   2.5   0.176022   0.008841  23.420156            0.010553                0.162254    0.184863             0.186575
+ daily   5.0   0.183539   0.016905  21.600634            0.020593                0.179091    0.200444             0.204132
+ daily  10.0   0.194601   0.032182  19.370678            0.039840                0.192204    0.226784             0.234441
+hourly   2.5   0.066103   0.013567 181.280126            0.022002                0.383358    0.079670             0.088104
+hourly   5.0   0.077416   0.024238 135.345586            0.039184                0.381426    0.101654             0.116600
+hourly  10.0   0.092697   0.043436  98.203306            0.069246                0.372726    0.136133             0.161943
+H4 heston equity daily  std_bs=0.2081 std_mv=0.2020 reduction=+0.029 (se 0.001)
+H4 heston equity hourly std_bs=0.1353 std_mv=0.1288 reduction=+0.048 (se 0.002)
+H4 heston btc    daily  std_bs=0.2338 std_mv=0.2334 reduction=+0.001 (se 0.000)
+H4 heston btc    hourly std_bs=0.1711 std_mv=0.1704 reduction=+0.004 (se 0.000)
+H4 merton equity daily  std_bs=0.3819 std_mv=0.3775 reduction=+0.011 (se 0.001)
+H4 merton equity hourly std_bs=0.3474 std_mv=0.3438 reduction=+0.010 (se 0.001)
+H4 merton btc    daily  std_bs=0.2046 std_mv=0.2046 reduction=+0.000 (se 0.000)
+H4 merton btc    hourly std_bs=0.1351 std_mv=0.1349 reduction=+0.001 (se 0.000)
+exit 0

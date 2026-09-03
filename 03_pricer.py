@@ -18,7 +18,9 @@ T_FLOOR = 1e-12       # keeps d1 finite on the expiry step; intrinsic is used be
 
 def _d1_d2(S, K, T, sigma, r):
     T = np.maximum(T, T_FLOOR)
-    vol = sigma * np.sqrt(T)
+    # Heston with full truncation can hand over sigma = 0 on a step; the floor keeps d1
+    # finite there (delta then sits at 0 or 1 by the sign of log(S / K), as it should).
+    vol = np.maximum(sigma * np.sqrt(T), T_FLOOR)
     d1 = (np.log(S / K) + (r + 0.5 * sigma ** 2) * T) / vol
     return d1, d1 - vol
 
