@@ -74,3 +74,13 @@ monthly expiries: 81
 2025-09-26: index 110046, 673 perp windows, 38 s
 2025-10-31: index 119734, 673 perp windows, 39 s
 2025-11-28: index 109420, 673 perp windows, 41 s
+2025-12-26: index 90920, 673 perp windows, 41 s
+2026-01-30: index 88779, 673 perp windows, 43 s
+2026-02-27: index 82643, 673 perp windows, 38 s
+2026-03-27: index 67692, 673 perp windows, 42 s
+2026-04-24: index 68475, 673 perp windows, 37 s
+2026-05-29: index 77100, 673 perp windows, 40 s
+2026-06-26: index 73431, 673 perp windows, 38 s
+2026-07-31: index 61705, 673 perp windows, 38 s
+2026-08-28: index 63846, 673 perp windows, 40 s
+done in 52.7 min
