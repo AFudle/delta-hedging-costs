@@ -185,3 +185,36 @@ Anas; no P1 or P2 is computed on any split. outputs/universe_feasibility.csv hol
 descriptive sensitivity of the surviving-cluster count to the entry window and the
 staleness threshold. It is a feasibility diagnostic for the decision, not an analysis, and
 nothing in it was used to pick a rule.
+
+## Stage 02 review, after the kill (2026-09-03)
+
+**Cache audit.** Codex's red-team of the kill found no exclusion-inflating error inside
+stage 02 and asked for the one check that would settle it: a fresh pull from the same public
+endpoint, compared print for print with the cache. Eight excluded contracts (four per split,
+drawn with a fixed seed) over [t0 - 1 h, t0 + 1 h]: identical trade-id sets in every case,
+first executable print after t0 at the same second in both. Eight perp windows (two grid
+points on four expiries): the same first trade id, fresh and cached. Tables in
+outputs/cache_audit_entry.csv and outputs/cache_audit_perp.csv. The kill stands on the tape,
+not on the cache.
+
+**Two boundary corrections, both towards exclusion.** A grid step with no earlier iv at all
+was marked usable; it now counts as stale. A print at exactly t0 + 1.000 s was accepted as
+"after t0 + 1 s"; the comparison is now strict. Neither changed a single contract's status.
+`perp_fills` now sorts each window and asserts every fill lies in [t + 1 s, t + 5 min] rather
+than trusting stage 01.
+
+**The "both frequencies" conjunct is my reading, not the prereg's words.** The prereg says
+contracts with more than 25 % stale-or-skipped steps are excluded and lists the daily and
+hourly grids as the two analyses; I evaluate the rule per grid and drop a contract only when
+it fails at both (entry above). Codex reads it as hourly-only. Under that reading 1 contract
+survives instead of 2; under daily-only, 7. Every reading is below the 30-cluster floor by a
+wide margin, so the kill does not depend on it. Both counts are in results.md.
+
+**Six more contracts** entered the universe when the stage 01 fetch finished the remaining
+2024 expiries: 122 selected contracts on 61 expiries, 2 survive, 83 have no print within 5 min
+of t0, 35 are stale at both grids, 2 sit on the empty 2023-10-26 listing.
+
+**Feasibility diagnostic is now a script.** outputs/universe_feasibility.csv was first built
+in a scratch session; 08_feasibility.py rebuilds it from the cache so the numbers Anas
+decides on are reproducible. It reports how many expiry clusters would survive under
+alternative entry windows and iv ages. It picks nothing.

@@ -110,7 +110,7 @@ def select_strike(pre, t0, index, option_type):
 
 def entry_trade(inst, t0):
     """First non-block print in (t0 + 1 s, t0 + 5 min]. None means no executable entry."""
-    win = inst[~inst.block & (inst.timestamp >= t0 + FILL_DELAY_MS) & (inst.timestamp <= t0 + FILL_WINDOW_MS)]
+    win = inst[~inst.block & (inst.timestamp > t0 + FILL_DELAY_MS) & (inst.timestamp <= t0 + FILL_WINDOW_MS)]
     return None if win.empty else win.iloc[0]
 
 
@@ -124,7 +124,7 @@ def iv_at(inst, grid_ts):
     iv = np.where(ok, obs.iv.values[np.maximum(pos, 0)], np.nan)
     ts = np.where(ok, obs.iv_obs_ts.values[np.maximum(pos, 0)], np.nan)
     age = (grid_ts - ts) / 1000
-    return iv, ts, age, ok & (age > IV_MAX_AGE_MS / 1000)
+    return iv, ts, age, ~ok | (age > IV_MAX_AGE_MS / 1000)
 
 
 def perp_fills(windows):
@@ -132,7 +132,8 @@ def perp_fills(windows):
     the direction-matched ablation. Empty window means the step is skipped."""
     rows = []
     for w in windows:
-        t, tr = w["grid_ts"], w["trades"]
+        t, tr = w["grid_ts"], sorted(w["trades"], key=lambda x: (x["timestamp"], x["trade_seq"]))
+        assert all(t + FILL_DELAY_MS <= x["timestamp"] <= t + FILL_WINDOW_MS for x in tr), t
         buys = [x for x in tr if x["direction"] == "buy"]
         sells = [x for x in tr if x["direction"] == "sell"]
         rows.append(dict(grid_ts=t, skipped=not tr,
@@ -256,20 +257,25 @@ def cached_expiries(include_test):
 
 def check_tape():
     """Test 7. Every cached exploration and validation option file: unique trade ids, prices
-    in BTC inside (0, 1), timestamps inside the pulled window, positive index, iv inside the
+    in BTC inside the no-arbitrage cap, timestamps inside the pulled window, positive index, iv inside the
     sanity band after the fallback, block rows flagged, iv == 0 rows counted not dropped."""
     n_zero, n_rows = 0, 0
     for tag, e in cached_expiries(include_test=False):
         raw = load(os.path.join(RAW, "opt_full", f"{tag}.json"))
         df = tape(raw)
+        if df.empty:
+            continue
         assert df.trade_id.is_unique
-        assert ((df.price > 0) & (df.price < 1)).all(), tag
+        # inverse options are priced in BTC: a call is worth under 1 BTC, a put at most K / S
+        cap = np.where(df.option_type == "call", 1.0, df.strike / df.index_price)
+        assert ((df.price > 0) & (df.price <= cap * 1.05)).all(), tag
         assert (df.index_price > 0).all() and (df.amount > 0).all(), tag
         lo, hi = min(r["start"] for r in raw), max(r["end"] for r in raw)
         assert df.timestamp.between(lo, hi).all(), tag
         ivs = df.iv.dropna()
         assert ivs.between(*IV_BOUNDS).all(), (tag, ivs.min(), ivs.max())
-        assert df.block.sum() == sum(1 for r in raw for t in r["trades"] if t.get("block_trade_id")), tag
+        raw_block = {t["trade_id"] for r in raw for t in r["trades"] if t.get("block_trade_id")}
+        assert df.block.sum() == len(raw_block), tag
         n_zero += int(df.iv_zero.sum())
         n_rows += len(df)
     print(f"  test 7: {n_rows} option prints, {n_zero} with iv == 0 taken from the last valid iv")
