@@ -188,7 +188,7 @@ nothing in it was used to pick a rule.
 
 ## Stage 02 review, after the kill (2026-09-03)
 
-**Cache audit.** Codex's red-team of the kill found no exclusion-inflating error inside
+**Cache audit.** The independent review of the kill found no exclusion-inflating error inside
 stage 02 and asked for the one check that would settle it: a fresh pull from the same public
 endpoint, compared print for print with the cache. Eight excluded contracts (four per split,
 drawn with a fixed seed) over [t0 - 1 h, t0 + 1 h]: identical trade-id sets in every case,
@@ -206,7 +206,7 @@ than trusting stage 01.
 **The "both frequencies" conjunct is my reading, not the prereg's words.** The prereg says
 contracts with more than 25 % stale-or-skipped steps are excluded and lists the daily and
 hourly grids as the two analyses; I evaluate the rule per grid and drop a contract only when
-it fails at both (entry above). Codex reads it as hourly-only. Under that reading 1 contract
+it fails at both (entry above). The reviewer reads it as hourly-only. Under that reading 1 contract
 survives instead of 2; under daily-only, 7. Every reading is below the 30-cluster floor by a
 wide margin, so the kill does not depend on it. Both counts are in results.md.
 

@@ -30,7 +30,7 @@ count of unique ids. 2022-08-26 exposed it.
 column, so the test 7 loop raised on it. The check now skips empty tapes.
 
 **Missing prior iv marked usable.** `iv_at` returned stale = False when there was no iv at or
-before the grid time. Found by Codex's review; now stale = True. Changed no contract's status
+before the grid time. Found by the independent review; now stale = True. Changed no contract's status
 because every selected contract has 20 prints in the week before t0.
 
 **Entry at exactly t0 + 1 s.** `>=` where the rule says after; now `>`. Also from the review;
