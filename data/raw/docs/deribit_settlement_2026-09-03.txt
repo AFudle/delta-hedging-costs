@@ -1,0 +1,116 @@
+Source: https://support.deribit.com/hc/en-us/articles/29734325712413-Settlement
+Title: Settlement
+Article updated: 2026-04-16T12:03:16Z
+Retrieved: 2026-09-03 16:19 UTC via the help-centre JSON API (support.deribit.com/api/v2/help_center), body HTML flattened to text.
+
+On Deribit, settlement refers to the routine daily mark-to-market process that occurs every day at 08:00 UTC for futures and perpetual contracts . This is distinct from a contract’s final expiration/delivery – in daily settlement, open positions are not closed, but any profit or loss accumulated since the last settlement is realized and transferred to your account’s cash balance. In other words, Deribit divides trading into 24-hour sessions (08:00–08:00 UTC), and at the end of each session a settlement event happens to update balances and reset the “session” P&L counters for the new day.
+
+Notice
+
+Fees and payments 
+
+Settlement does not incur any fees.   
+
+Settlement does not trigger any external payments or transfers. It only realizes PnL internally to your account balance.
+
+Delivery fees are separate and follow their own rules. See below for more details.
+
+Before Settlement (Pre-08:00 UTC)
+
+Trading and withdrawals: Trading continues until settlement. Realized and unrealized session profits are credited in real time but are only available for withdrawal after the 08:00 UTC settlement.
+
+No user intervention required: All settlement and risk adjustments are handled automatically by the platform; users do not need to take any action.
+
+During Settlement (at 8:00 UTC)
+
+Daily settlement at 08:00 UTC: Every day at 08:00 UTC, Deribit runs the official settlement process for all instruments.
+
+Brief trading pause: Trading is paused briefly during settlement while prices are finalized and accounts are updated. Order matching is halted, and any orders submitted during this window are rejected with a “settlement in progress” message.
+
+Order handling during settlement: No new/cancel/edit/mass quote is accepted, and API will give error settlement_in_progress
+
+PnL realization and balance update: 
+
+The system realizes all session PnL (profits and losses) on open futures and perpetuals, transferring them to your available balance.
+
+Profits are credited and losses deducted from your cash balance at this time.
+
+Contract expiry and final settlement: If a contract expires at 08:00 UTC, it is delivered at the official delivery price. The position is closed and PnL is cash-settled—no physical delivery occurs.
+
+Insurance fund and socialized loss: The insurance fund covers negative balances from bankrupt accounts. If the fund is ever insufficient, a socialized loss adjustment may apply, distributing losses pro-rata to profitable traders for that session.
+
+No user intervention required: All settlement and risk adjustments are handled automatically by the platform; users do not need to take any action.
+
+Tip
+
+Avoid making any trade or withdrawal activity; wait until settlement completes to prevent rejections.
+
+After Settlement (Post 8:00 UTC)
+
+Trading resumes promptly once the 08:00 UTC settlement event completes.
+
+Order book operation returns to normal: 
+
+Any orders canceled prior to 08:00 can be re-submitted.
+
+New orders are accepted and matched as usual once settlement is finished.
+
+Session P&L statistics reset: 
+
+For non-expiring positions, your “Session” Unrealized/Realized P&L (UPL/RPL) resets to zero at the start of the new 24-hour session after 08:00 UTC.
+
+The Deribit interface displays session P&L from zero for the new session, while your total P&L for each position (since opening) remains unchanged.
+
+Daily settlement and realized profits: 
+
+The daily settlement does not affect your overall trade profit; it simply books the portion earned up to that point as realized and adds it to your available balance.
+
+Example: If you had $100 profit yesterday and $50 more today, after today’s 08:00 settlement, your session P&L resets to $0, $50 is credited to your balance, and your total position P&L is $150.
+
+Profits become available: 
+
+Derivatives: Profits credited in real time are immediately usable as margin for new or existing derivatives positions.
+
+Spot, transfers, withdrawals: Available only after the daily settlement completes.
+
+Note
+
+Until settlement completes, session profits are not withdrawable or transferable between subaccounts, but they do count toward derivatives margin.
+
+Delivery
+
+"Delivery" refers to the final cash settlement of an expiring contract, where the position is closed and the resulting profit or loss is transferred to your account balance. Customers do not need to take any action for delivery —everything is handled automatically by the platform.
+
+The distinction between Delivery and Settlement:
+
+Settlement is the daily process of realizing P&L and updating balances.
+
+Delivery is the final cash settlement at contract expiry, with no physical transfer of assets.
+
+Delivery overview:
+
+No Physical Delivery: Deribit contracts (futures, options, and perpetuals) are cash-settled only. There is no physical delivery of the underlying asset (e.g., BTC or ETH) at expiry or settlement. All profits and losses are settled in cash (BTC, ETH, or USDC, depending on the contract type).
+
+Risk controls near delivery: As delivery approaches, risk controls adjust automatically. The delta of expiring options and futures decays linearly to zero over the last 30 minutes before expiry, reducing risk from sudden price moves. These adjustments require no action from users, but Greeks and margin requirements may shift as 08:00 UTC approaches on expiry days. See Delta decay during settlement for more details.
+
+Official delivery price computation: In the minutes before 08:00 UTC, Deribit computes an official delivery price for each instrument.
+
+Non-expiry days: The prevailing index price around 08:00 UTC is used for daily settlements of perpetuals and futures.
+
+Final expiry days: For instruments expiring at 08:00 UTC, the delivery price is the 30-minute time-weighted average price (TWAP) of the relevant Deribit Index, calculated from 07:30 to 08:00 UTC. A snapshot is taken every 4 seconds during this period. The use of a 30-minute TWAP and multiple independent index constituents is designed to reduce the risk of price manipulation at settlement. The calculated delivery price is used for final PnL calculation.
+
+How Delivery Works for Each Product: 
+
+Futures: At expiry (usually Friday 08:00 UTC), the contract is cash-settled at the official delivery price (30-minute TWAP of the index). No BTC or ETH is delivered; only P&L is transferred.
+
+Options: European-style, cash-settled at expiry. If in-the-money, the option is automatically exercised and the profit is paid in cash. No asset is delivered.
+
+Perpetuals: No expiry, so no delivery event. P&L is realized daily at settlement, but there is never a physical delivery.
+
+Spot: Not applicable
+
+Delivery Fees at Expiry: For some contracts, a delivery fee may apply at final expiry (not during daily settlement).
+
+Futures and options deliveries may be charged a settlement fee at expiry, but daily options and weekly futures are typically exempt. The fee is capped and cannot exceed a set percentage of the contract value. All applicable fees are transparently listed on the Fees page.
+
+Expired instruments: If an instrument expired and settled, your position in that instrument is removed from your portfolio after 08:00.

@@ -1,0 +1,27 @@
+Source: https://www.deribit.com/kb/fees (resolves to support.deribit.com, "Fees – Deribit Support")
+Retrieved: 2026-09-03 UTC, rendered in a browser; the page states "Updated 17 days ago".
+Saved as a text extract of the rendered page. Table cells are flattened one per line.
+
+Standard tier (no criteria):
+  Perpetuals and futures   1.5 / 3.5 bps (maker / taker) of the underlying
+  Options                  3 / 3 bps (maker / taker), fee cap 12.5 % of premium
+  Block trade              futures & perpetual 0.025 %, options 0.03 % (same for maker and taker)
+
+Quoted sentences used in the ledger:
+"Deribit has a maker-taker fee model. This means that orders providing liquidity could have
+different fees versus orders that take liquidity. Fees vary per product and are calculated as a
+percentage of the underlying asset of the contract."
+
+"Bps stands for basis points, and 1 bp = 0.01%."
+
+Delivery fees (settlement at expiry):
+"Futures and options deliveries are charged an additional fee. The daily options and weekly
+futures are exempt from delivery fees."
+  BTC/ETH Options   0.015% - this fee can never be higher than 12.5% of the option's value
+  BTC/ETH Futures   0.025%   (weekly futures 0 %)
+
+Liquidation fees: BTC options MIN(0.01, 0.25 * OptionPrice) * Amount; BTC futures & perpetuals 1 %.
+Not used: the ledger never holds a liquidated position.
+
+VIP tiers exist (VIP1 at $100k USDC equity or $250k total equity, then 30-day volume thresholds
+from $100m). The build charges the Standard tier throughout; see DECISIONS.md.
