@@ -74,3 +74,30 @@ Entry is the first trade in the chosen contract after t0 + 1 s and within 5 min;
 `direction` is the taker side we get; premium and entry iv come from that same print;
 size is its `amount` capped at 1 BTC. No trade in 5 min: contract excluded and tabulated.
 Sensitivity: last trade before t0, labelled non-executable.
+
+## 2026-09-03, simulation leg conventions (stage 04, before any simulation figure is produced)
+
+**Horizon and grids.** Simulated options live T = 28/365, the same 4-week horizon as the
+empirical cohort, so simulated and empirical hedging errors are on one footing. H1 uses the
+pre-registered N in {21, 84, 252} and, alongside, the empirical grid N in {28, 168, 672}
+(daily, 4-hourly, hourly over 28 days). Heston runs on an hourly fine grid and is sampled
+onto the hedge grid, so its hedge grids must divide 672; GBM and Merton are exact on any grid.
+
+**What the simulated hedger knows.** Under GBM the hedger marks with the true sigma. Under
+Heston it marks with Black-Scholes at the instantaneous sqrt(v_t), which is the closest
+analogue to "rehedge at today's implied vol" without writing a Heston pricer. Under Merton
+it marks at the total vol sqrt(sigma^2 + lambda (mu_J^2 + sigma_J^2)). Both are stated as
+choices, not as the model's own delta; H4 is about how far the BS and MV deltas get under
+misspecification, so the hedger should not be handed the true model.
+
+**Costs in simulation.** Proportional, k per unit of value traded, charged on the opening
+trade, on every rebalance and on the terminal close. Leland's adjustment is written with a
+round-trip cost, so sigma_hat uses 2k. Test 4 compares his premium uplift with the rebalance
+cost only: the opening and closing trades are outside his expansion, and including them
+overstates the cost by roughly 2 k S delta_0, which is what the first run of the test showed.
+
+**delta_MV in simulation.** Fitted by OLS on a separate batch of paths (seed offset 10 from
+the model's base seed), never on the paths it is then evaluated on.
+
+**Fee tier.** The Standard Deribit tier is charged throughout the empirical ledger (see
+data/raw/docs/deribit_fees_2026-09-03.txt). No VIP or maker rebate is assumed anywhere.
