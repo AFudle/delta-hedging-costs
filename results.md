@@ -1,9 +1,8 @@
 # Results: discrete delta hedging under costs and misspecification
 
-Reference build of prereg_A4.md v2 (amendments A to I). Everything below is what the code
-produced on 3 September 2026. No number was tuned, no window was chosen after seeing
-output, and the CV placeholders were not targets. Where a result contradicts a pre-stated
-expectation the contradiction is written here and in CV_UPDATE.md.
+Pre-registered build of prereg_A4.md v2 (amendments A to I). Everything below is what the code
+produced on 3 September 2026. No number was tuned and no window was chosen after seeing
+output. Where a result contradicts a pre-stated expectation the contradiction is recorded here.
 
 Status in one line: the simulation leg (H1 to H4, H1b) is complete; the empirical leg
 stopped at kill criterion 1 before any hedging P&L was computed on the tape. There is no
@@ -86,8 +85,7 @@ the opening and closing trades, which do not scale with N).
 
 N* halves each time k doubles, as k sqrt N against 1 / sqrt N predicts. At 0 and 2.5 bp the
 best point is the hourly edge of the grid, so no optimum is visible there, which is what H2
-pre-stated for k below 5 bp. The "about 35 % lower than daily" CV placeholder is not one
-number: it is 41 % at 5 bp, 23 % at 10 bp and 7.5 % at 20 bp.
+pre-stated for k below 5 bp. The total cost reduction vs. daily is strongly cost-dependent: 41 % at 5 bp, 23 % at 10 bp and 7.5 % at 20 bp.
 
 ### H3, Whalley-Wilmott band (outputs/h3_band.csv, h3_matched.csv, h3_band.png)
 

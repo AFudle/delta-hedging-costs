@@ -84,6 +84,10 @@ def test_6_zero_band_is_fixed_interval():
 
 
 def test_7_tape_rows_are_sane():
+    from pathlib import Path
+    if not Path("data/raw/instruments.json").exists():
+        print("  test 7 skipped: local Deribit tape not fetched (run 01_fetch_deribit.py)")
+        return
     try:
         load = importlib.import_module("02_universe")
     except ModuleNotFoundError:

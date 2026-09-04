@@ -180,8 +180,8 @@ selected contracts survive (2 clusters, 30 needed). 80 contracts have no print w
 32 more have stale-iv steps above 25 % at both grids (median stale share about 55 % at the
 daily grid, meaning the nearest-the-money contract had not printed in the hour before
 08:00 UTC on most days). The staleness share was reproduced by a second, independent
-count on one contract. Per the build rules the empirical leg stops here and waits for
-Anas; no P1 or P2 is computed on any split. outputs/universe_feasibility.csv holds the
+count on one contract. Per the build rules the empirical leg stops here pending review;
+no P1 or P2 is computed on any split. outputs/universe_feasibility.csv holds the
 descriptive sensitivity of the surviving-cluster count to the entry window and the
 staleness threshold. It is a feasibility diagnostic for the decision, not an analysis, and
 nothing in it was used to pick a rule.
@@ -215,6 +215,6 @@ wide margin, so the kill does not depend on it. Both counts are in results.md.
 of t0, 35 are stale at both grids, 2 sit on the empty 2023-10-26 listing.
 
 **Feasibility diagnostic is now a script.** outputs/universe_feasibility.csv was first built
-in a scratch session; 08_feasibility.py rebuilds it from the cache so the numbers Anas
-decides on are reproducible. It reports how many expiry clusters would survive under
+in a scratch session; 08_feasibility.py rebuilds it from the cache so the feasibility numbers
+are fully reproducible. It reports how many expiry clusters would survive under
 alternative entry windows and iv ages. It picks nothing.
